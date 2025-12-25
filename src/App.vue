@@ -54,8 +54,8 @@
       <textarea placeholder="Введите описание задачи"></textarea>
     </div>
     <div class="controls-add">
-      <button>OK</button>
-      <button>CANCEL</button>
+      <button class="btn">OK</button>
+      <button class="btn">CANCEL</button>
     </div>
   </div>
 </template>
