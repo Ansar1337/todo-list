@@ -1,36 +1,40 @@
 <script setup>
 
 import router from "../router/router.js";
+import Task from "./Task.vue";
+
+const tasks = [
+  {
+    id: 0,
+    taskName: "Cook dinner",
+    status: "in progress",
+    priority: 5,
+    taskDesc: "..."
+  },
+  {
+    id: 1,
+    taskName: "Clean room",
+    status: "finished",
+    priority: 0,
+    taskDesc: "..."
+  },
+  {
+    id: 2,
+    taskName: "Do homework",
+    status: "in progress",
+    priority: 7,
+    taskDesc: "..."
+  },
+]
 </script>
 
 <template>
   <!--  ГЛАВНЫЙ ЭКРАН-->
   <div class="container">
     <div class="tasks-list">
-      <!--        TASK 1-->
-      <div class="task-item">
-        <input type="text" class="tasks" value="task1">
-        <select class="status-select">
-          <option value="in-progress">In Progress</option>
-          <option value="finished">Finished</option>
-        </select>
-      </div>
-      <!--        TASK 2-->
-      <div class="task-item">
-        <input type="text" class="tasks" value="task2">
-        <select class="status-select">
-          <option value="in-progress">In Progress</option>
-          <option value="finished">Finished</option>
-        </select>
-      </div>
-      <!--        TASK 3-->
-      <div class="task-item">
-        <input type="text" class="tasks" value="task3">
-        <select class="status-select">
-          <option value="in-progress">In Progress</option>
-          <option value="finished">Finished</option>
-        </select>
-      </div>
+      <Task v-for="(item) in tasks.sort((a, b) => b.priority - a.priority)" :key="item.id"
+            :task="item"
+      />
     </div>
 
     <div class="controls">
@@ -47,21 +51,6 @@ import router from "../router/router.js";
 /*Главный Экран*/
 .container {
   margin-bottom: 150px;
-}
-
-.task-item {
-  display: flex;
-  gap: 15px;
-  margin-bottom: 20px;
-}
-
-.tasks {
-  width: 150px;
-  text-align: center;
-}
-
-.status-select {
-  cursor: pointer;
 }
 
 .controls {
