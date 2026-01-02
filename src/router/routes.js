@@ -8,7 +8,7 @@ const routes = [
         component: TaskView
     },
     {
-        path: '/edit',
+        path: '/edit/:id',
         name: 'Task Edit',
         component: TaskEdit
     },
