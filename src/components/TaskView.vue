@@ -2,38 +2,18 @@
 
 import router from "../router/router.js";
 import Task from "./Task.vue";
+import {useTasksStore} from "../stores/tasks.js";
 
-const tasks = [
-  {
-    id: 0,
-    taskName: "Cook dinner",
-    status: "in progress",
-    priority: 5,
-    taskDesc: "..."
-  },
-  {
-    id: 1,
-    taskName: "Clean room",
-    status: "finished",
-    priority: 0,
-    taskDesc: "..."
-  },
-  {
-    id: 2,
-    taskName: "Do homework",
-    status: "in progress",
-    priority: 7,
-    taskDesc: "..."
-  },
-]
+const taskStore = useTasksStore();
 </script>
 
 <template>
   <!--  ГЛАВНЫЙ ЭКРАН-->
   <div class="container">
     <div class="tasks-list">
-      <Task v-for="(item) in tasks.sort((a, b) => b.priority - a.priority)" :key="item.id"
-            :task="item"
+      <Task v-for="(item) in taskStore.tasks.sort((a, b) => b.priority - a.priority)" :key="item.id"
+            :task-id="item.id"
+            @click="router.push({name: 'Task Edit', params: {id: item.id}})"
       />
     </div>
 
@@ -42,7 +22,7 @@ const tasks = [
         <button class="btn">UN</button>
         <button class="btn">RE</button>
       </div>
-      <button class="btn btn-add" @click="router.replace('/edit')">ADD TASK</button>
+      <button class="btn btn-add" @click="router.push({name:'Task Edit', params:{id: 'new'}})">ADD TASK</button>
     </div>
   </div>
 </template>
