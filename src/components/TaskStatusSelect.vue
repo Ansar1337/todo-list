@@ -1,12 +1,12 @@
 <script setup>
 
 import {statusList} from "../helpers/configs.js";
-
-defineProps(["currentStatus"]);
+const currentStatus =  defineModel("currentStatus");
 </script>
 
 <template>
-  <select class="status-select">
+<!--  {{ currentStatus }}-->
+  <select class="status-select" v-model="currentStatus">
     <option v-for="(text,value) in statusList" :value="value" :selected="currentStatus === value">{{ text }}</option>
   </select>
 </template>

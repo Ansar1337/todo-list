@@ -20,13 +20,13 @@ const task = ref(isNew ? {
           priority: 1,
           description: ''
         }
-        : {...taskStore.tasks.find(item => item.id.toString() === routeId)}
+        : taskStore.tasks.find(item => item.id.toString() === routeId)
 );
 
 function saveTask() {
   if (isNew) {
     console.log('Adding task:', task.value)
-    taskStore.addTask_new(task.value);
+    taskStore.addTask(task.value);
   } else {
     console.log('Updating task:', task.value)
     taskStore.updateTask(task.value);
@@ -43,7 +43,7 @@ function saveTask() {
       <input name="task-name" type="text" class="task-name" v-model="task.taskName">
 
       <label class="label">Status:
-        <TaskStatusSelect v-model="task.status"/>
+        <TaskStatusSelect v-model:currentStatus="task.status"/>
       </label>
 
       <label class="label">Priority:

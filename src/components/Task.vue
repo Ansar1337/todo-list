@@ -13,10 +13,10 @@ const task = taskStore.tasks.find(item => item.id === props.taskId);
   <div class="task-item">
     <!--    {{ taskId }}
         {{ task }}-->
-    {{task.status}}
+    {{ task.status }}
     <div class="task-priority">{{ task.priority }}</div>
     <div class="tasks">{{ task.taskName }}</div>
-    <TaskStatusSelect :current-status="task.status"/>
+    <TaskStatusSelect :current-status="task.status" @click="e => e.stopPropagation()"/>
   </div>
 </template>
 
