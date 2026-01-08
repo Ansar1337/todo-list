@@ -5,13 +5,34 @@ import {statusList, maxPriority} from "../helpers/configs.js";
 import {useTasksStore} from "../stores/tasks.js";
 import {useRoute} from "vue-router";
 import TaskStatusSelect from "./TaskStatusSelect.vue";
+import {ref} from "vue";
 
 
 const route = useRoute();
 const routeId = route.params.id;
 const taskStore = useTasksStore();
 
-const task = taskStore.tasks.find(item => item.id.toString() === routeId);
+const isNew = routeId === 'new';
+const task = ref(isNew ? {
+          id: Date.now(),
+          taskName: '',
+          status: 'in-progress',
+          priority: 1,
+          description: ''
+        }
+        : {...taskStore.tasks.find(item => item.id.toString() === routeId)}
+);
+
+function saveTask() {
+  if (isNew) {
+    console.log('Adding task:', task.value)
+    taskStore.addTask_new(task.value);
+  } else {
+    console.log('Updating task:', task.value)
+    taskStore.updateTask(task.value);
+  }
+  router.push({name: 'Task View'});
+}
 </script>
 
 <template>
@@ -19,15 +40,15 @@ const task = taskStore.tasks.find(item => item.id.toString() === routeId);
   <div class="container-add">
     <div class="task-description">
       <!--      {{ task }}-->
-      <input name="task-name" type="text" class="task-name" :value="task.taskName">
+      <input name="task-name" type="text" class="task-name" v-model="task.taskName">
 
       <label class="label">Status:
-        <TaskStatusSelect :current-status="task.status"/>
+        <TaskStatusSelect v-model="task.status"/>
       </label>
 
       <label class="label">Priority:
         {{ task.priority }}
-        <select name="priority" class="priority-select">
+        <select v-model="task.priority" name="priority" class="priority-select">
           <option v-for="i in maxPriority" :key="i" :value="i">
             {{ i }}
           </option>
@@ -37,10 +58,10 @@ const task = taskStore.tasks.find(item => item.id.toString() === routeId);
     </div>
 
     <div class="task-body">
-      <textarea placeholder="Введите описание задачи"></textarea>
+      <textarea v-model="task.description" placeholder="Введите описание задачи"></textarea>
     </div>
     <div class="controls-add">
-      <button class="btn">OK</button>
+      <button class="btn" @click="saveTask">OK</button>
       <button class="btn" @click="router.push({name:'Task View'})">CANCEL</button>
     </div>
   </div>

@@ -24,9 +24,34 @@ export const useTasksStore =
                 }
             }
 
-            //update(id, name, pri...))
-            function updateTask(id, name, priority, description) {
+            function addTask_new(newTask) {
+                if (
+                    (!knownIds.includes(newTask.id)) &&
+                    (Object.keys(statusList).includes(newTask.status)) &&
+                    (typeof newTask.priority === "number" && newTask.priority >= 0 && newTask.priority <= maxPriority)
+                ) {
+                    const task = new Task(
+                        newTask.id,
+                        newTask.taskName,
+                        newTask.status,
+                        newTask.priority,
+                        newTask.description
+                    );
+                    tasks.value.push(task);
+                    knownIds.push(newTask.id);
+                    console.log(tasks.value);
+                }
+            }
 
+            //update(id, name, pri...))
+            function updateTask(updatedTask) {
+                const taskId = tasks.value.findIndex(item => item.id === updatedTask.id);
+
+                tasks.value[taskId] = {
+                    ...tasks.value[taskId],
+                    ...updatedTask
+                }
+                console.log(tasks.value)
             }
 
             //remove
@@ -38,6 +63,6 @@ export const useTasksStore =
                 console.log(knownIds);
             }
 
-            return {tasks, addTask, removeTask}
+            return {tasks, addTask, updateTask, removeTask, addTask_new}
         }
     );
