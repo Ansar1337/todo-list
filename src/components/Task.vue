@@ -1,17 +1,22 @@
 <script setup>
-import router from "../router/router.js";
 import {statusList} from "../helpers/configs.js";
+import {useTasksStore} from "../stores/tasks.js";
+import TaskStatusSelect from "./TaskStatusSelect.vue";
 
-const props = defineProps(["task"]);
+const props = defineProps(["taskId"]);
+const taskStore = useTasksStore();
+
+const task = taskStore.tasks.find(item => item.id === props.taskId);
 </script>
 
 <template>
   <div class="task-item">
+    <!--    {{ taskId }}
+        {{ task }}-->
+    {{task.status}}
     <div class="task-priority">{{ task.priority }}</div>
-    <div class="tasks" @click="router.replace('/edit')">{{ task.taskName }}</div>
-    <select class="status-select">
-      <option v-for="(text,value) in statusList" :value="value">{{ text }}</option>
-    </select>
+    <div class="tasks">{{ task.taskName }}</div>
+    <TaskStatusSelect :current-status="task.status"/>
   </div>
 </template>
 

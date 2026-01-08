@@ -1,25 +1,35 @@
 <script setup>
 
 import router from "../router/router.js";
-import {statusList,maxPriority} from "../helpers/configs.js";
+import {statusList, maxPriority} from "../helpers/configs.js";
+import {useTasksStore} from "../stores/tasks.js";
+import {useRoute} from "vue-router";
+import TaskStatusSelect from "./TaskStatusSelect.vue";
+
+
+const route = useRoute();
+const routeId = route.params.id;
+const taskStore = useTasksStore();
+
+const task = taskStore.tasks.find(item => item.id.toString() === routeId);
 </script>
 
 <template>
   <!--   ЭКРАН РЕДАКТИРОВАНИЯ/ДОБАВЛЕНИЯ ЗАДАЧ-->
   <div class="container-add">
     <div class="task-description">
-      <input name="task-name" type="text" class="task-name" value="Task Name">
+      <!--      {{ task }}-->
+      <input name="task-name" type="text" class="task-name" :value="task.taskName">
 
       <label class="label">Status:
-        <select name="status" class="status-select">
-          <option v-for="(text, value) in statusList" :value="value">{{ text }}</option>
-        </select>
+        <TaskStatusSelect :current-status="task.status"/>
       </label>
 
       <label class="label">Priority:
+        {{ task.priority }}
         <select name="priority" class="priority-select">
           <option v-for="i in maxPriority" :key="i" :value="i">
-            {{i}}
+            {{ i }}
           </option>
         </select>
       </label>
@@ -31,7 +41,7 @@ import {statusList,maxPriority} from "../helpers/configs.js";
     </div>
     <div class="controls-add">
       <button class="btn">OK</button>
-      <button class="btn" @click="router.replace('/')">CANCEL</button>
+      <button class="btn" @click="router.push({name:'Task View'})">CANCEL</button>
     </div>
   </div>
 </template>

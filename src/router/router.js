@@ -6,4 +6,14 @@ const router = createRouter({
     routes
 });
 
+router.beforeEach((to, from , next)=>{
+    console.log(
+        {
+            from: from.fullPath,
+            to: to.fullPath
+        }
+    );
+    next();
+});
+
 export default router;
