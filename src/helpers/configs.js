@@ -1,5 +1,6 @@
 export const statusList = {
     "in-progress": "In Progress",
+    "waiting": "Waiting",
     "finished":"Finished"
 }
 

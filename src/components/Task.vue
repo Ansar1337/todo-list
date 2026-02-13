@@ -7,16 +7,24 @@ const props = defineProps(["taskId"]);
 const taskStore = useTasksStore();
 
 const task = taskStore.tasks.find(item => item.id === props.taskId);
+
+function remove(e) {
+  e.stopPropagation();
+  taskStore.removeTask(task);
+}
 </script>
 
 <template>
-  <div class="task-item">
+  <div :class="`task-item ${task.status}`">
     <!--    {{ taskId }}
         {{ task }}-->
     {{ task.status }}
     <div class="task-priority">{{ task.priority }}</div>
     <div class="tasks">{{ task.taskName }}</div>
-    <TaskStatusSelect :current-status="task.status" @click="e => e.stopPropagation()"/>
+    <TaskStatusSelect v-model:currentStatus="task.status" @click="e => e.stopPropagation()"/>
+    <button class="btn-bin" @click="remove">
+      <img alt="bin icon" src="/images/iconmonstr-trash-can-lined.svg">
+    </button>
   </div>
 </template>
 
@@ -38,5 +46,9 @@ const task = taskStore.tasks.find(item => item.id === props.taskId);
 
 .status-select {
   cursor: pointer;
+}
+
+.btn-bin img {
+  width: 20px;
 }
 </style>
