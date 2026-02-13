@@ -13,23 +13,23 @@ const routeId = route.params.id;
 const taskStore = useTasksStore();
 
 const isNew = routeId === 'new';
-const task = ref(isNew ? {
+const task = (isNew ? {
           id: Date.now(),
           taskName: '',
           status: 'in-progress',
           priority: 1,
           description: ''
         }
-        : taskStore.tasks.find(item => item.id.toString() === routeId)
+        : JSON.parse(JSON.stringify(taskStore.tasks.find(item => item.id.toString() === routeId)))
 );
 
 function saveTask() {
   if (isNew) {
-    console.log('Adding task:', task.value)
-    taskStore.addTask(task.value);
+    console.log('Adding task:', task)
+    taskStore.addTask(task);
   } else {
-    console.log('Updating task:', task.value)
-    taskStore.updateTask(task.value);
+    console.log('Updating task:', task)
+    taskStore.updateTask(task);
   }
   router.push({name: 'Task View'});
 }
