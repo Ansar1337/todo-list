@@ -9,6 +9,8 @@ class HistoryManager {
 
     addUndo(changes) {
         this.#undoQueue.push(changes);
+        // Можем очистить redo стэк
+        //this.#redoQueue = [];
     }
 
     addRedo(changes) {

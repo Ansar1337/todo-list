@@ -2,6 +2,7 @@
 import {statusList} from "../helpers/configs.js";
 import {useTasksStore} from "../stores/tasks.js";
 import TaskStatusSelect from "./TaskStatusSelect.vue";
+import {computed} from "vue";
 
 const props = defineProps(["taskId"]);
 const taskStore = useTasksStore();
