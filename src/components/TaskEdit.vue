@@ -20,7 +20,7 @@ const task = (isNew ? {
           priority: 1,
           description: ''
         }
-        : JSON.parse(JSON.stringify(taskStore.tasks.find(item => item.id.toString() === routeId)))
+        : {...taskStore.tasks.find(item => item.id.toString() === routeId)}
 );
 
 function saveTask() {

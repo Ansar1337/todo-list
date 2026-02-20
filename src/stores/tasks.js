@@ -19,6 +19,7 @@ export const useTasksStore =
                 for (let i = 0; i < taskData.length; i++) {
                     const obj = taskData[i];
                     tasks.value.push(new Task(obj.id, obj.taskName, obj.status, obj.priority, obj.description));
+                    knownIds.push(obj.id);
                 }
                 /* console.log(taskData);
                  console.log(tasks.value);*/
@@ -57,12 +58,16 @@ export const useTasksStore =
                 const taskId = tasks.value.findIndex(item => item.id === updatedTask.id);
                 // Нужно раскрыть рефку tasks[] и динамически поменять там значение по айди
                 const oldTask = {...tasks.value[taskId]};
-                const oldTask2 = tasks.value[taskId];
 
                 tasks.value[taskId].taskName = updatedTask.taskName;
                 tasks.value[taskId].status = updatedTask.status;
                 tasks.value[taskId].priority = updatedTask.priority;
                 tasks.value[taskId].description = updatedTask.description;
+
+                updatedTask.taskName = oldTask.taskName;
+                updatedTask.status = oldTask.status;
+                updatedTask.priority = oldTask.priority;
+                updatedTask.description = oldTask.description;
 
                 // Update localStorage
                 saveTasksData(tasks.value);
@@ -70,7 +75,7 @@ export const useTasksStore =
 
                 if (needUndo) {
                     // Копия или ссылка?
-                    historyManager.addUndo(new HistoryTask(ActionTypes.update, oldTask, updatedTask));
+                    historyManager.addUndo(new HistoryTask(ActionTypes.update, oldTask));
                 }
             }
 
@@ -106,7 +111,6 @@ export const useTasksStore =
             historyManager.registerUndoCallback((historyTask) => {
                 switch (historyTask.actionType) {
                     case ActionTypes.add: {
-                        //removeTask(historyTask.task.id, false);
                         removeTask(historyTask.task, false);
                         break;
                     }
@@ -130,11 +134,10 @@ export const useTasksStore =
                     }
 
                     case ActionTypes.update: {
-                        updateTask(historyTask.newValue, false);
+                        updateTask(historyTask.task, false);
                         break;
                     }
                     case ActionTypes.remove: {
-                        //removeTask(historyTask.task.id, false);
                         removeTask(historyTask.task, false);
                         break;
                     }

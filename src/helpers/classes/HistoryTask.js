@@ -3,12 +3,10 @@ import {Task} from "./Task.js";
 export class HistoryTask {
     actionType;
     task;
-    newValue;
 
-    constructor(actionType, task, newValue = null) {
+    constructor(actionType, task) {
         this.task = task;
         this.actionType = actionType;
-        this.newValue = newValue;
     }
 }
 

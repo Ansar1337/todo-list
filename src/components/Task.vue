@@ -1,17 +1,21 @@
 <script setup>
-import {statusList} from "../helpers/configs.js";
 import {useTasksStore} from "../stores/tasks.js";
 import TaskStatusSelect from "./TaskStatusSelect.vue";
-import {computed} from "vue";
+
 
 const props = defineProps(["taskId"]);
 const taskStore = useTasksStore();
 
-const task = taskStore.tasks.find(item => item.id === props.taskId);
+const task = {...taskStore.tasks.find(item => item.id === props.taskId)};
 
 function remove(e) {
   e.stopPropagation();
   taskStore.removeTask(task);
+}
+
+function saveTask(e) {
+  e.stopPropagation();
+  taskStore.updateTask(task);
 }
 </script>
 
@@ -22,7 +26,7 @@ function remove(e) {
     {{ task.status }}
     <div class="task-priority">{{ task.priority }}</div>
     <div class="tasks">{{ task.taskName }}</div>
-    <TaskStatusSelect v-model:currentStatus="task.status" @click="e => e.stopPropagation()"/>
+    <TaskStatusSelect v-model:currentStatus="task.status" @click="e => e.stopPropagation()" @change="saveTask"/>
     <button class="btn-bin" @click="remove">
       <img alt="bin icon" src="/images/iconmonstr-trash-can-lined.svg">
     </button>

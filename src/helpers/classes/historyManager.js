@@ -18,13 +18,13 @@ class HistoryManager {
     }
 
     undo() {
-        const action = this.#undoQueue.pop()
+        const action = this.#undoQueue.pop();
         this.#undoCallback.forEach(callback => callback(action));
         this.addRedo(action);
     }
 
     redo() {
-        const action = this.#redoQueue.pop()
+        const action = this.#redoQueue.pop();
         this.#redoCallback.forEach(callback => callback(action));
         this.addUndo(action);
     }
